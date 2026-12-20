@@ -14,13 +14,14 @@ button,nav a{cursor:pointer;border:1px solid var(--line);background:transparent;
 nav [aria-current=true],button:hover,nav a:hover{background:var(--link);color:var(--panel)}
 main{max-width:896px;margin:24px auto;padding-bottom:36px}
 p{margin:0 0 16px}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
-p:has(img),p:has(iframe){display:flex;justify-content:space-between;align-items:center}
-p:has(img)>a,p:has(iframe)>a{display:contents}
-img,iframe{display:block;border:0;height:auto}
-iframe{pointer-events:none}
-p>a:has(iframe){display:block;width:49%}p>a:has(iframe)>iframe{width:100%!important}
-p:has(a:nth-child(4))>a:has(iframe){width:23%}
-p>a:focus-visible,p>a:hover iframe{outline:2px solid var(--link);outline-offset:2px;border-radius:12px}
+p:has(img){display:flex;justify-content:space-between;align-items:center}
+p>a:has(img){display:block;width:49%}p>a>img{width:100%}
+p:has(a:nth-child(4))>a:has(img){width:23%}
+img{display:block;height:auto}
+p>a:focus-visible,p>a:hover img{outline:2px solid var(--link);outline-offset:2px;border-radius:12px}
+h2{border-bottom:1px solid var(--line);padding-bottom:8px}
+pre b{color:var(--link);font-weight:500}pre span{color:#116235}body.dark pre span{color:#86dec3}
+pre{overflow:auto;background:var(--panel);border-radius:8px;padding:16px;font:14px/1.5 monospace}
 @media(max-width:930px){main{margin:16px 10px}}@media(max-width:570px){nav strong{display:none}nav div{justify-content:center}button,nav a{padding:7px 9px}body{font-size:14px}}
 </style>
 <nav><div><strong>{{user}} / README.md</strong><a href="#light">Light</a><a href="#dark">Dark</a><button id="motion">Play</button><button id="restart">↻ Replay</button></div></nav>
@@ -31,32 +32,26 @@ p>a:focus-visible,p>a:hover iframe{outline:2px solid var(--link);outline-offset:
 const main=document.querySelector('main')
 const preference=matchMedia('(prefers-reduced-motion: reduce)')
 let animate=location.hash.endsWith('-play')||!preference.matches, revision=0
-const source=new Map()
-async function show(){
+function show(){
   const version=++revision
   const theme=location.hash.startsWith('#dark')?'dark':'light'
   document.body.classList.toggle('dark',theme==='dark')
   document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+theme))
   motion.textContent=animate?'Stop':'▶ Play'
   const content=document.getElementById(theme).content.cloneNode(true)
-  // Each card gets its own document so fonts and CSS stay isolated.
-  await Promise.all([...content.querySelectorAll('img')].map(async img=>{
-    try{
-      if(!source.has(img.src))source.set(img.src,fetch(img.src).then(r=>{if(!r.ok)throw Error(r.status);return r.text()}))
-      let svg=await source.get(img.src)
-      const dims=svg.match(/viewBox="0 0 (\d+) (\d+)"/)
-      const frame=document.createElement('iframe')
-      frame.setAttribute('sandbox','allow-same-origin')
-      frame.tabIndex=-1
-      frame.title=img.alt
-      frame.style.width=img.getAttribute('width')
-      frame.style.aspectRatio=dims[1]+'/'+dims[2]
-      svg=svg.replace('@media(prefers-reduced-motion:no-preference)',animate?'@media all':'@media not all')
-      frame.srcdoc='<!doctype html><style>body{margin:0;overflow:hidden}svg{display:block;width:100%;height:auto}</style>'+svg
-      img.replaceWith(frame)
-    }catch(err){console.warn('Using static image:',img.src,err)}
+  for(const img of content.querySelectorAll('img')){
+    if(!animate)img.src=img.src.replace('.svg','-still.svg')
+    img.src+='?v='+version
+  }
+  const code=content.querySelector('code')
+  const tokens=code.textContent.split(/("[^"]*"|\bconst\b)/)
+  code.replaceChildren(...tokens.map(token=>{
+    if(token!=='const'&&!token.startsWith('"'))return token
+    const part=document.createElement(token==='const'?'b':'span')
+    part.textContent=token
+    return part
   }))
-  if(version===revision)main.replaceChildren(content)
+  main.replaceChildren(content)
 }
 motion.onclick=()=>{animate=!animate;show()}
 restart.onclick=()=>{animate=true;show()}

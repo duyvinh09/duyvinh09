@@ -16,7 +16,7 @@
       "Now"
     ],
     [
-      "Explore web and mobile development at DTU",
+      "Explore full-stack web and mobile development",
       "Ongoing"
     ],
     [
@@ -89,8 +89,8 @@
     }
   ],
   "links": {
-    "Instagram": "https://www.instagram.com/dvinh.09",
-    "GitHub": "https://github.com/duyvinh09",
+    "Telegram": "https://t.me/duyvinh09",
+    "Facebook": "https://www.facebook.com/duyvinh09",
     "LinkedIn": "https://www.linkedin.com/in/duyvinh09",
     "Email": "mailto:dinhduyvinh69@gmail.com"
   },
@@ -137,13 +137,36 @@
     19
   ],
   "tagline": "CODE / CREATE / EXPLORE",
-  "greeting": "Hi, I’m Vinh, a student at Duy Tan University.",
   "bio": "I build web and mobile apps, from spending trackers to tools for developers.",
   "social": {
     "Portfolio": "https://duyvinh09.io.vn",
-    "Telegram": "https://t.me/duyvinh09",
-    "Facebook": "https://www.facebook.com/duyvinh09"
+    "GitHub": "https://github.com/duyvinh09"
   },
   "contact": "Let’s build something together.",
-  "invitation": "I’m open to collaborations on web and mobile projects."
+  "invitation": "I’m open to collaborations on web and mobile projects.",
+  "welcome": [
+    "Hi There!",
+    "I'm Dinh Duy Vinh!",
+    "Welcome to my GitHub Profile!"
+  ],
+  "goodbye": [
+    "Thanks for visiting my profile!",
+    "Keep Learning. Keep Building. Keep Growing."
+  ],
+  "country": "Vietnam 🇻🇳",
+  "interests": [
+    "Software Development",
+    "Full-stack Development",
+    "Web & Mobile Applications"
+  ],
+  "mindset": [
+    "Stay curious and keep learning",
+    "Turn ideas into practical applications",
+    "Learn, experiment, and grow with every project"
+  ],
+  "openTo": [
+    "Collaboration",
+    "Exciting projects"
+  ],
+  "motto": "Great things are built one line of code at a time."
 }

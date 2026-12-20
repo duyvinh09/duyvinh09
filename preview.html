@@ -14,13 +14,14 @@ button,nav a{cursor:pointer;border:1px solid var(--line);background:transparent;
 nav [aria-current=true],button:hover,nav a:hover{background:var(--link);color:var(--panel)}
 main{max-width:896px;margin:24px auto;padding-bottom:36px}
 p{margin:0 0 16px}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
-p:has(img),p:has(iframe){display:flex;justify-content:space-between;align-items:center}
-p:has(img)>a,p:has(iframe)>a{display:contents}
-img,iframe{display:block;border:0;height:auto}
-iframe{pointer-events:none}
-p>a:has(iframe){display:block;width:49%}p>a:has(iframe)>iframe{width:100%!important}
-p:has(a:nth-child(4))>a:has(iframe){width:23%}
-p>a:focus-visible,p>a:hover iframe{outline:2px solid var(--link);outline-offset:2px;border-radius:12px}
+p:has(img){display:flex;justify-content:space-between;align-items:center}
+p>a:has(img){display:block;width:49%}p>a>img{width:100%}
+p:has(a:nth-child(4))>a:has(img){width:23%}
+img{display:block;height:auto}
+p>a:focus-visible,p>a:hover img{outline:2px solid var(--link);outline-offset:2px;border-radius:12px}
+h2{border-bottom:1px solid var(--line);padding-bottom:8px}
+pre b{color:var(--link);font-weight:500}pre span{color:#116235}body.dark pre span{color:#86dec3}
+pre{overflow:auto;background:var(--panel);border-radius:8px;padding:16px;font:14px/1.5 monospace}
 @media(max-width:930px){main{margin:16px 10px}}@media(max-width:570px){nav strong{display:none}nav div{justify-content:center}button,nav a{padding:7px 9px}body{font-size:14px}}
 </style>
 <nav><div><strong>duyvinh09 / README.md</strong><a href="#light">Light</a><a href="#dark">Dark</a><button id="motion">Play</button><button id="restart">↻ Replay</button></div></nav>
@@ -29,7 +30,11 @@ p>a:focus-visible,p>a:hover iframe{outline:2px solid var(--link);outline-offset:
 <img src="profile/cards/header-light.svg" width="100%" alt="Đinh Duy Vinh · Software Developer · Web &amp; Mobile · Quảng Ngãi, Việt Nam">
 </p>
 
-<p align="center"><strong>Hi, I’m Vinh, a student at Duy Tan University.</strong><br>I build web and mobile apps, from spending trackers to tools for developers.<br><a href="https://duyvinh09.io.vn">Portfolio</a> &nbsp; · &nbsp; <a href="https://t.me/duyvinh09">Telegram</a> &nbsp; · &nbsp; <a href="https://www.facebook.com/duyvinh09">Facebook</a></p>
+<p align="center">
+<img src="profile/cards/welcome-light.svg" width="100%" alt="Hi There! · I'm Dinh Duy Vinh! · Welcome to my GitHub Profile!">
+</p>
+
+<p align="center">I build web and mobile apps, from spending trackers to tools for developers.<br><a href="https://duyvinh09.io.vn">Portfolio</a> &nbsp; · &nbsp; <a href="https://github.com/duyvinh09">GitHub</a></p>
 
 <p align="center">
 <img src="profile/cards/projects-light.svg" width="100%" alt="Selected projects">
@@ -45,8 +50,28 @@ p>a:focus-visible,p>a:hover iframe{outline:2px solid var(--link);outline-offset:
 <a href="https://github.com/duyvinh09/12c9"><img src="profile/cards/project-3-light.svg" width="49%" alt="12c9 · A class yearbook for our school memories."></a>
 </p>
 
+<h2>About me</h2><pre><code>const duyVinh = {
+  name: &quot;Đinh Duy Vinh&quot;,
+  location: &quot;Vietnam 🇻🇳&quot;,
+
+  interests: [
+    &quot;Software Development&quot;,
+    &quot;Full-stack Development&quot;,
+    &quot;Web &amp; Mobile Applications&quot;,
+  ],
+
+  mindset: [
+    &quot;Stay curious and keep learning&quot;,
+    &quot;Turn ideas into practical applications&quot;,
+    &quot;Learn, experiment, and grow with every project&quot;,
+  ],
+
+  openTo: [&quot;Collaboration&quot;, &quot;Exciting projects&quot;],
+  motto: &quot;Great things are built one line of code at a time.&quot;,
+};</code></pre>
+
 <p align="center">
-<img src="profile/cards/about-light.svg" width="100%" alt="About · Build a pixel profile with animated SVGs — Now / Explore web and mobile development at DTU — Ongoing / Update meme-app, a personal expense tracker — Dec 2026 / Join GitHub as @duyvinh09 — Jun 2021">
+<img src="profile/cards/about-light.svg" width="100%" alt="About · Build a pixel profile with animated SVGs — Now / Explore full-stack web and mobile development — Ongoing / Update meme-app, a personal expense tracker — Dec 2026 / Join GitHub as @duyvinh09 — Jun 2021">
 </p>
 
 <p align="center">
@@ -58,6 +83,8 @@ p>a:focus-visible,p>a:hover iframe{outline:2px solid var(--link);outline-offset:
 <img src="profile/cards/languages-light.svg" width="49%" alt="Languages · Dart 62%, HTML 10%, PHP 7%, TypeScript 6%, JavaScript 4%, Other 11%">
 </p>
 
+<h2>Contribution Journey</h2>
+
 <p align="center">
 <img src="profile/cards/streak-light.svg" width="100%" alt="Contributions 124 2025-12-21 – 2026-12-20, Current streak 0 No active days, Longest streak 4 2026-10-05 – 2026-10-08">
 </p>
@@ -65,20 +92,28 @@ p>a:focus-visible,p>a:hover iframe{outline:2px solid var(--link);outline-offset:
 <p align="center"><strong>Let’s build something together.</strong><br>I’m open to collaborations on web and mobile projects.</p>
 
 <p align="center">
-<a href="https://www.instagram.com/dvinh.09"><img src="profile/cards/link-Instagram-light.svg" width="23%" alt="Instagram"></a>
-<a href="https://github.com/duyvinh09"><img src="profile/cards/link-GitHub-light.svg" width="23%" alt="GitHub"></a>
+<a href="https://t.me/duyvinh09"><img src="profile/cards/link-Telegram-light.svg" width="23%" alt="Telegram"></a>
+<a href="https://www.facebook.com/duyvinh09"><img src="profile/cards/link-Facebook-light.svg" width="23%" alt="Facebook"></a>
 <a href="https://www.linkedin.com/in/duyvinh09"><img src="profile/cards/link-LinkedIn-light.svg" width="23%" alt="LinkedIn"></a>
 <a href="mailto:dinhduyvinh69@gmail.com"><img src="profile/cards/link-Email-light.svg" width="23%" alt="Email"></a>
 </p>
 
 <p align="center">
 <img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main · Everything up-to-date">
+</p>
+
+<p align="center">
+<img src="profile/cards/goodbye-light.svg" width="100%" alt="Thanks for visiting my profile! · Keep Learning. Keep Building. Keep Growing.">
 </p></template>
 <template id="dark"><p align="center">
 <img src="profile/cards/header-dark.svg" width="100%" alt="Đinh Duy Vinh · Software Developer · Web &amp; Mobile · Quảng Ngãi, Việt Nam">
 </p>
 
-<p align="center"><strong>Hi, I’m Vinh, a student at Duy Tan University.</strong><br>I build web and mobile apps, from spending trackers to tools for developers.<br><a href="https://duyvinh09.io.vn">Portfolio</a> &nbsp; · &nbsp; <a href="https://t.me/duyvinh09">Telegram</a> &nbsp; · &nbsp; <a href="https://www.facebook.com/duyvinh09">Facebook</a></p>
+<p align="center">
+<img src="profile/cards/welcome-dark.svg" width="100%" alt="Hi There! · I'm Dinh Duy Vinh! · Welcome to my GitHub Profile!">
+</p>
+
+<p align="center">I build web and mobile apps, from spending trackers to tools for developers.<br><a href="https://duyvinh09.io.vn">Portfolio</a> &nbsp; · &nbsp; <a href="https://github.com/duyvinh09">GitHub</a></p>
 
 <p align="center">
 <img src="profile/cards/projects-dark.svg" width="100%" alt="Selected projects">
@@ -94,8 +129,28 @@ p>a:focus-visible,p>a:hover iframe{outline:2px solid var(--link);outline-offset:
 <a href="https://github.com/duyvinh09/12c9"><img src="profile/cards/project-3-dark.svg" width="49%" alt="12c9 · A class yearbook for our school memories."></a>
 </p>
 
+<h2>About me</h2><pre><code>const duyVinh = {
+  name: &quot;Đinh Duy Vinh&quot;,
+  location: &quot;Vietnam 🇻🇳&quot;,
+
+  interests: [
+    &quot;Software Development&quot;,
+    &quot;Full-stack Development&quot;,
+    &quot;Web &amp; Mobile Applications&quot;,
+  ],
+
+  mindset: [
+    &quot;Stay curious and keep learning&quot;,
+    &quot;Turn ideas into practical applications&quot;,
+    &quot;Learn, experiment, and grow with every project&quot;,
+  ],
+
+  openTo: [&quot;Collaboration&quot;, &quot;Exciting projects&quot;],
+  motto: &quot;Great things are built one line of code at a time.&quot;,
+};</code></pre>
+
 <p align="center">
-<img src="profile/cards/about-dark.svg" width="100%" alt="About · Build a pixel profile with animated SVGs — Now / Explore web and mobile development at DTU — Ongoing / Update meme-app, a personal expense tracker — Dec 2026 / Join GitHub as @duyvinh09 — Jun 2021">
+<img src="profile/cards/about-dark.svg" width="100%" alt="About · Build a pixel profile with animated SVGs — Now / Explore full-stack web and mobile development — Ongoing / Update meme-app, a personal expense tracker — Dec 2026 / Join GitHub as @duyvinh09 — Jun 2021">
 </p>
 
 <p align="center">
@@ -107,6 +162,8 @@ p>a:focus-visible,p>a:hover iframe{outline:2px solid var(--link);outline-offset:
 <img src="profile/cards/languages-dark.svg" width="49%" alt="Languages · Dart 62%, HTML 10%, PHP 7%, TypeScript 6%, JavaScript 4%, Other 11%">
 </p>
 
+<h2>Contribution Journey</h2>
+
 <p align="center">
 <img src="profile/cards/streak-dark.svg" width="100%" alt="Contributions 124 2025-12-21 – 2026-12-20, Current streak 0 No active days, Longest streak 4 2026-10-05 – 2026-10-08">
 </p>
@@ -114,45 +171,43 @@ p>a:focus-visible,p>a:hover iframe{outline:2px solid var(--link);outline-offset:
 <p align="center"><strong>Let’s build something together.</strong><br>I’m open to collaborations on web and mobile projects.</p>
 
 <p align="center">
-<a href="https://www.instagram.com/dvinh.09"><img src="profile/cards/link-Instagram-dark.svg" width="23%" alt="Instagram"></a>
-<a href="https://github.com/duyvinh09"><img src="profile/cards/link-GitHub-dark.svg" width="23%" alt="GitHub"></a>
+<a href="https://t.me/duyvinh09"><img src="profile/cards/link-Telegram-dark.svg" width="23%" alt="Telegram"></a>
+<a href="https://www.facebook.com/duyvinh09"><img src="profile/cards/link-Facebook-dark.svg" width="23%" alt="Facebook"></a>
 <a href="https://www.linkedin.com/in/duyvinh09"><img src="profile/cards/link-LinkedIn-dark.svg" width="23%" alt="LinkedIn"></a>
 <a href="mailto:dinhduyvinh69@gmail.com"><img src="profile/cards/link-Email-dark.svg" width="23%" alt="Email"></a>
 </p>
 
 <p align="center">
 <img src="profile/cards/footer-dark.svg" width="100%" alt="git push origin main · Everything up-to-date">
+</p>
+
+<p align="center">
+<img src="profile/cards/goodbye-dark.svg" width="100%" alt="Thanks for visiting my profile! · Keep Learning. Keep Building. Keep Growing.">
 </p></template>
 <script>
 const main=document.querySelector('main')
 const preference=matchMedia('(prefers-reduced-motion: reduce)')
 let animate=location.hash.endsWith('-play')||!preference.matches, revision=0
-const source=new Map()
-async function show(){
+function show(){
   const version=++revision
   const theme=location.hash.startsWith('#dark')?'dark':'light'
   document.body.classList.toggle('dark',theme==='dark')
   document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+theme))
   motion.textContent=animate?'Stop':'▶ Play'
   const content=document.getElementById(theme).content.cloneNode(true)
-  // Each card gets its own document so fonts and CSS stay isolated.
-  await Promise.all([...content.querySelectorAll('img')].map(async img=>{
-    try{
-      if(!source.has(img.src))source.set(img.src,fetch(img.src).then(r=>{if(!r.ok)throw Error(r.status);return r.text()}))
-      let svg=await source.get(img.src)
-      const dims=svg.match(/viewBox="0 0 (\d+) (\d+)"/)
-      const frame=document.createElement('iframe')
-      frame.setAttribute('sandbox','allow-same-origin')
-      frame.tabIndex=-1
-      frame.title=img.alt
-      frame.style.width=img.getAttribute('width')
-      frame.style.aspectRatio=dims[1]+'/'+dims[2]
-      svg=svg.replace('@media(prefers-reduced-motion:no-preference)',animate?'@media all':'@media not all')
-      frame.srcdoc='<!doctype html><style>body{margin:0;overflow:hidden}svg{display:block;width:100%;height:auto}</style>'+svg
-      img.replaceWith(frame)
-    }catch(err){console.warn('Using static image:',img.src,err)}
+  for(const img of content.querySelectorAll('img')){
+    if(!animate)img.src=img.src.replace('.svg','-still.svg')
+    img.src+='?v='+version
+  }
+  const code=content.querySelector('code')
+  const tokens=code.textContent.split(/("[^"]*"|\bconst\b)/)
+  code.replaceChildren(...tokens.map(token=>{
+    if(token!=='const'&&!token.startsWith('"'))return token
+    const part=document.createElement(token==='const'?'b':'span')
+    part.textContent=token
+    return part
   }))
-  if(version===revision)main.replaceChildren(content)
+  main.replaceChildren(content)
 }
 motion.onclick=()=>{animate=!animate;show()}
 restart.onclick=()=>{animate=true;show()}

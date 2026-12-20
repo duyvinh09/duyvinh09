@@ -3,8 +3,8 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const md=fs.readFileSync('README.md','utf8')
 const paths=[...md.matchAll(/(?:src|srcset)="([^"]+.svg)"/g)].map(m=>m[1])
-assert.equal(new Set(paths).size,32)
-assert.equal((md.match(/<img [^>]+alt="[^"]+"/g)||[]).length,16)
+assert.equal(new Set(paths).size,72)
+assert.equal((md.match(/<img [^>]+alt="[^"]+"/g)||[]).length,18)
 for(const path of paths){
   const svg=fs.readFileSync(path,'utf8')
   const parser=new SaxesParser({xmlns:true})
@@ -14,7 +14,14 @@ for(const path of paths){
   })
   parser.write(svg).close()
   assert.match(svg,/data:font\/woff2;base64,d09GM/)
-  assert.match(svg,/prefers-reduced-motion:no-preference/)
+  if(path.endsWith('-still.svg'))assert.doesNotMatch(svg,/@keyframes|animation:/)
+  else assert.match(svg,/@keyframes/)
   assert(!/NaN|undefined|Infinity/.test(svg))
 }
 console.log('Validated '+paths.length+' SVG files and README references')
+assert.equal((md.match(/prefers-reduced-motion: reduce/g)||[]).length,36)
+for(const theme of ['light','dark']){
+  const svg=id=>fs.readFileSync('profile/cards/'+id+'-'+theme+'.svg','utf8')
+  for(const id of ['welcome','goodbye'])assert.match(svg(id),/@keyframes type0/)
+  if(svg('streak').includes('id="journey"'))assert.match(svg('streak'),/@keyframes hunt/)
+}

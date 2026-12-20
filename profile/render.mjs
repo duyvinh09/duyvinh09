@@ -77,7 +77,7 @@ const rect=(x,y,w,h,color,r=4,attrs='')=>`<rect x="${x}" y="${y}" width="${w}" h
 const sq=(x,y,n,color,i,type='pop')=>rect(x,y,n,n,color,Math.min(4,n*.19),i==null?'':animation(type,i))
 const css=`
 text{font-family:JB,monospace;font-weight:700}
-@media(prefers-reduced-motion:no-preference){
+@media all{
 .pop,.flip,.drop,.shine,.trace,.branch{transform-box:fill-box;transform-origin:center;animation:pop 12s infinite both}
 .snake{animation:snake 12s linear infinite}
 .flip{animation-name:flip}.drop{animation-name:drop}.shine{animation-name:shine}
@@ -105,8 +105,100 @@ for(const dark of [false,true]){
     return range(4,i=>sq(34+i%2*13,29+Math.floor(i/2)*13,10,q[i+1],i*.08))+
       text(72,51,value,27)+(stats&&sample?text(w-30,49,'Sample data',18,muted,'end'):'')
   }
+  // Each phrase is clipped one monospace cell at a time. The first stays visible without CSS.
+  function typing(lines,sign,size){
+    const cycle=lines.length===3?13.5:11
+    const slot=100/lines.length
+    const hand=sign==='wave'
+      ? ['00101000','10101010','10101010','11111110','01111101','01111111','00111110','00011100']
+      : ['01000100','01000100','00101000','00101000','00111110','01111110','00111110','00011100']
+    const icon=hand.map((row,y)=>[...row].map((v,x)=>v==='1'?sq(x*5,y*5,4.5,'#F4B740'):'').join('')).join('')
+    return range(7,i=>sq(42+i*20,44,13,q[1+i%4],i*.11))+range(7,i=>sq(1104+i*20,44,13,q[1+(6-i)%4],i*.11))+
+      lines.map((line,i)=>{
+        const n=line.length, w=n*size*.6, x=640-w/2-(i?0:26)
+        const delay=cycle*i/lines.length
+        const anim=(key,timing='linear')=>`animation:${key}${i} ${cycle}s ${timing} ${delay}s infinite both`
+        return `<style data-motion="1">
+        @keyframes line${i}{0%,${slot-1}%{opacity:1}${slot}%,100%{opacity:0}}
+        @keyframes type${i}{0%{width:0px}${slot*.62}%,100%{width:${w+1}px}}
+        @keyframes caret${i}{0%{transform:translateX(0)}${slot*.62}%,100%{transform:translateX(${w}px)}}
+        @keyframes wave${i}{0%,${slot*.61}%{opacity:0;transform:rotate(-16deg)}${slot*.69}%,${slot*.86}%{opacity:1;transform:rotate(15deg)}${slot*.78}%,100%{opacity:1;transform:rotate(-10deg)}}
+        @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+        </style>
+        <clipPath id="reveal${i}"><rect x="${x}" y="0" width="${w+1}" height="100" style="${anim('type','steps('+n+',end)')}"/></clipPath>
+        <g opacity="${i?0:1}" style="${anim('line')};animation-fill-mode:forwards">
+        <g clip-path="url(#reveal${i})">${text(x,62,line,size,accent)}</g>
+        <g style="${anim('caret','steps('+n+',end)')}"><rect x="${x+3}" y="31" width="4" height="39" opacity="0" fill="${accent}" style="animation:blink .82s steps(1) infinite"/></g>
+        ${i?'':`<g transform="translate(${x+w+17} 29)"><g style="transform-origin:20px 36px;${anim('wave')}">${icon}</g></g>`}
+        </g>`
+      }).join('')
+  }
+  // Follow occupied calendar cells in chronological columns, alternating vertical direction.
+  function hunt(svg){
+    const food=new Map()
+    for(const [,sx,sy,color] of svg.matchAll(/<rect x="(\d+)" y="(\d+)" width="12" height="12" rx="[^"]+" fill="(#[0-9A-Fa-f]+)" class="pop"/g)){
+      const x=+sx,y=+sy
+      if(y<114||y>204||color===q[0])continue
+      if(!food.has(x))food.set(x,[])
+      food.get(x).push(y)
+    }
+    if(!food.size)return ''
+    const route=[[36,159]]
+    let x=36,y=159
+    function walk(tx,ty){
+      while(x!==tx||y!==ty){
+        if(x!==tx)x+=15*Math.sign(tx-x)
+        else y+=15*Math.sign(ty-y)
+        route.push([x,y])
+      }
+    }
+    for(const [col,ys] of food){
+      const low=Math.min(...ys),high=Math.max(...ys)
+      const [first,last]=Math.abs(y-low)<Math.abs(y-high)?[low,high]:[high,low]
+      if(col-x>15)walk(col-15,first)
+      walk(col,y)
+      walk(col,first)
+      walk(col,last)
+    }
+    const length=route.length
+    const time=i=>(14+i*72/length).toFixed(3)
+    const frames=route.map(([x,y],i)=>time(i)+'%{transform:translate('+x+'px,'+y+'px)}').join('')
+    const eaten=new Set()
+    const cover=route.map(([x,y],i)=>{
+      const key=x+','+y
+      if(!food.get(x)?.includes(y)||eaten.has(key))return ''
+      eaten.add(key)
+      return `<rect x="${x}" y="${y}" width="12" height="12" rx="2" fill="${q[0]}" opacity="0" style="animation:bite 12s linear ${(time(i)*.12).toFixed(3)}s infinite"/>`
+    }).join('')
+    const green=dark?'#50E3B7':'#008966'
+    const body=range(8,i=>{
+      const j=7-i
+      return `<g opacity="0" style="animation:hunt 12s steps(1) ${(j*8.64/length).toFixed(3)}s infinite"><g opacity="${1-j*.094}">`+
+        (j?sq(0,0,12,green):sq(-2,-2,16,green)+sq(7,0,3,bg)+sq(7,9,3,bg))+'</g></g>'
+    })
+    return `<g id="journey"><style data-motion="1">
+      @keyframes hunt{0%,13.99%,86%,100%{opacity:0}14%,85.99%{opacity:1}${frames}}
+      @keyframes bite{0%,6%{opacity:1}12%,100%{opacity:0}}
+      </style>${cover}${body}</g>`
+  }
+
+  function save(id,svg){
+    const path='cards/'+id+'-'+(dark?'dark':'light')
+    svg=svg.replace(/[ \t]+$/gm,'').replace('@media(prefers-reduced-motion:no-preference)','@media all')
+    if(id==='streak'){
+      svg=svg.replace(/<g id="journey">[\s\S]*<\/g><\/svg>/,'</svg>')
+      svg=svg.replace('</svg>',()=>hunt(svg)+'</svg>')
+    }
+    fs.writeFileSync(path+'.svg',svg)
+    const still=svg.replace(/<style data-motion="1">[\s\S]*?<\/style>/g,'')
+      .replace(/@media all[\s\S]*?<\/style>/,'</style>')
+      .replace(/ style="[^"]*animation[^"]*"/g,'')
+      .replace(/<g id="journey">[\s\S]*<\/g><\/svg>/,'</svg>')
+    fs.writeFileSync(path+'-still.svg',still)
+  }
   async function card(id,w,h,body,alt,url){
     if(published.has(id)){
+      save(id,fs.readFileSync('cards/'+id+'-'+(dark?'dark':'light')+'.svg','utf8'))
       if(!dark) cards.push({id,alt:published.get(id),width:w===630?49:100})
       letters=''
       return
@@ -117,7 +209,7 @@ for(const dark of [false,true]){
 <style>@font-face{font-family:JB;font-weight:700;src:url(data:font/woff2;base64,${bytes.toString('base64')}) format('woff2')}${css}</style>
 ${rect(1,1,w-2,h-2,bg,22,` stroke="${border}" stroke-width="2"`)}
 ${body}</svg>\n`
-    fs.writeFileSync('cards/'+id+'-'+(dark?'dark':'light')+'.svg',svg)
+    save(id,svg)
     if(!dark) cards.push({id,alt,url,width:w===1280?100:w===630?49:23})
   }
   const shades=(dark?'072942 0A4266 106092 138AC3 37B8ED 82D9FC D7F5FF':'063451 075985 0077B6 2399D2 67BEEB 9CDAFA D3EDFD').split(' ').map(s=>'#'+s)
@@ -139,6 +231,8 @@ ${body}</svg>\n`
     text(450,57,cfg.tagline,22,accent)+text(1232,57,cfg.fullName,23,muted,'end')+
     text(450,319,cfg.role,33,ink,'start',780)+sq(452,353,15,accent,.5)+text(482,369,cfg.location,24,muted),
     cfg.fullName+' · '+cfg.role+' · '+cfg.location)
+  await card('welcome',1280,102,typing(cfg.welcome,'wave',40),cfg.welcome.join(' · '))
+  await card('goodbye',1280,102,typing(cfg.goodbye,'peace',32),cfg.goodbye.join(' · '))
   await card('about',1280,322,title('git log --graph')+text(1240,50,'@'+cfg.username,21,muted,'end')+
     wrap(rect(53,102,4,165,accent),0,'branch')+
     cfg.about.map(([msg,date],i)=>{
@@ -186,11 +280,7 @@ ${body}</svg>\n`
       const y=56+i*83
       return text(902,y,key,21,ink)+text(1245,y,num+(i?'d':''),27,accent,'end')+text(902,y+29,fmt(list),18,muted)
     }).join(''),label+rows.map(([key,num,list])=>key+' '+num+' '+fmt(list)).join(', '))
-  await card('projects',1280,82,title('Selected projects')+range(90,i=>sq(756+i%30*16,19+Math.floor(i/30)*16,12,q[Math.floor(random(i)**3*3)],i*.01))+
-    range(35,i=>{
-      const x=756+(i-Math.floor((i+1)/6))*16,y=19+[1,0,1,2,1,0][Math.floor((i+1)/6)]*16
-      return `<g opacity="0" class="snake" style="animation-delay:${1+i*.19}s">`+sq(x,y,12,q[4])+'</g>'
-    }),'Selected projects')
+  await card('projects',1280,82,title('Selected projects')+range(16,i=>sq(902+i*21,33,15,q[1+i%4],i*.07)),'Selected projects')
   for(const [i,p] of cfg.projects.entries()){
     let lines=['']
     for(const word of p.description.split(' ')){
@@ -216,6 +306,16 @@ ${body}</svg>\n`
     range(32,i=>sq(368+i*17,45,13,q[2+Math.floor(i/12)],i*.052))+
     wrap(text(1242,60,'Everything up-to-date',22,accent,'end'),1.9),'git push origin main · Everything up-to-date')
 }
+const js = [
+  'const duyVinh = {',
+  '  name: '+JSON.stringify(cfg.fullName)+',',
+  '  location: '+JSON.stringify(cfg.country)+',',
+  '',
+  ...['interests','mindset'].flatMap(key=>['  '+key+': [',...cfg[key].map(s=>'    '+JSON.stringify(s)+','),'  ],','']),
+  '  openTo: '+JSON.stringify(cfg.openTo).replaceAll('","','", "')+',',
+  '  motto: '+JSON.stringify(cfg.motto)+',',
+  '};'
+].join('\n')
 const byId=id=>cards.find(c=>c.id===id)
 function html(mode){
   function row(...ids){
@@ -223,18 +323,20 @@ function html(mode){
       const {width,alt,url}=byId(id)
       const path='profile/cards/'+id+'-'
       const img=`<img src="${path}${mode||'light'}.svg" width="${width}%" alt="${esc(alt)}">`
-      const body=mode?img:`<picture><source media="(prefers-color-scheme: dark)" srcset="${path}dark.svg">${img}</picture>`
+      const body=mode?img:`<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="${path}dark-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="${path}light-still.svg"><source media="(prefers-color-scheme: dark)" srcset="${path}dark.svg">${img}</picture>`
       return url?`<a href="${esc(url)}">${body}</a>`:body
     }).join('\n')+'\n</p>'
   }
   const links=Object.entries(cfg.social).map(([name,url])=>`<a href="${esc(url)}">${esc(name)}</a>`)
   return [
-    row('header'),
-    `<p align="center"><strong>${esc(cfg.greeting)}</strong><br>${esc(cfg.bio)}<br>${links.join(' &nbsp; · &nbsp; ')}</p>`,
+    row('header'),row('welcome'),
+    `<p align="center">${esc(cfg.bio)}<br>${links.join(' &nbsp; · &nbsp; ')}</p>`,
     row('projects'),row('project-0','project-1'),row('project-2','project-3'),
-    row('about'),row('stack'),row('stats','languages'),row('streak'),
+    mode?'<h2>About me</h2><pre><code>'+esc(js)+'</code></pre>':'## About me\n\n```javascript\n'+js+'\n```',
+    row('about'),row('stack'),row('stats','languages'),
+    mode?'<h2>Contribution Journey</h2>':'## Contribution Journey',row('streak'),
     `<p align="center"><strong>${esc(cfg.contact)}</strong><br>${esc(cfg.invitation)}</p>`,
-    row(...Object.keys(cfg.links).map(k=>'link-'+k)),row('footer')
+    row(...Object.keys(cfg.links).map(k=>'link-'+k)),row('footer'),row('goodbye')
   ].join('\n\n')
 }
 fs.writeFileSync('../README.md',html()+'\n')
@@ -242,5 +344,4 @@ const preview=fs.readFileSync('preview.template.html','utf8')
   .replace('{{name}}',esc(cfg.fullName)).replace('{{user}}',esc(cfg.username))
   .replace('{{light}}',()=>html('light')).replace('{{dark}}',()=>html('dark'))
 fs.writeFileSync('../preview.html',preview)
-console.log(cards.length*2+' SVGs · '+(published.size?'Reused published GitHub cards':sample?'Sample data':'GitHub data'))
-
+console.log(cards.length*4+' SVGs · '+(published.size?'Reused published GitHub cards':sample?'Sample data':'GitHub data'))
