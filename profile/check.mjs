@@ -3,8 +3,8 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const md=fs.readFileSync('README.md','utf8')
 const paths=[...md.matchAll(/(?:src|srcset)="([^"]+.svg)"/g)].map(m=>m[1])
-assert.equal(new Set(paths).size,72)
-assert.equal((md.match(/<img [^>]+alt="[^"]+"/g)||[]).length,18)
+assert.equal(new Set(paths).size,74)
+assert.equal((md.match(/<img [^>]+alt="[^"]+"/g)||[]).length,20)
 for(const path of paths){
   const svg=fs.readFileSync(path,'utf8')
   const parser=new SaxesParser({xmlns:true})
@@ -14,7 +14,7 @@ for(const path of paths){
   })
   parser.write(svg).close()
   assert.match(svg,/data:font\/woff2;base64,d09GM/)
-  if(path.endsWith('-still.svg'))assert.doesNotMatch(svg,/@keyframes|animation:/)
+  if(path.endsWith('-still.svg')||path.includes('/badge-'))assert.doesNotMatch(svg,/@keyframes|animation:/)
   else assert.match(svg,/@keyframes/)
   assert(!/NaN|undefined|Infinity/.test(svg))
 }

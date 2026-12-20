@@ -316,6 +316,25 @@ const js = [
   '  motto: '+JSON.stringify(cfg.motto)+',',
   '};'
 ].join('\n')
+// Compact two-tone badges share a high-contrast palette across themes.
+const badges=[]
+for(const [name,url] of Object.entries(cfg.social)){
+  const github=name==='GitHub'
+  const label=name.toUpperCase()
+  const value=github?cfg.username.toUpperCase():new URL(url).hostname.toUpperCase()
+  const split=40+label.length*8
+  const width=split+24+value.length*8
+  const bytes=await subset(font,label+value,{targetFormat:'woff2'})
+  const icon=github?logo('GitHub',10,7,16,'white'):
+    '<path d="M15 10l-5 5 5 5m6-10 5 5-5 5m-1-12-4 14" stroke="white" stroke-width="2" fill="none"/>'
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="30" viewBox="0 0 ${width} 30">
+<style>@font-face{font-family:JB;src:url(data:font/woff2;base64,${bytes.toString('base64')}) format('woff2');font-weight:700}text{font:700 12px JB,monospace;letter-spacing:.8px;fill:white}</style>
+<rect width="${width}" height="30" fill="${github?'#101828':'#0E7490'}"/><rect width="${split}" height="30" fill="#555"/>
+${icon}<text x="32" y="19.5">${esc(label)}</text><text x="${split+12}" y="19.5">${esc(value)}</text></svg>\n`
+  const path='profile/cards/badge-'+name.toLowerCase()+'.svg'
+  fs.writeFileSync('../'+path,svg)
+  badges.push(`<a href="${esc(url)}"><img src="${path}" alt="${esc(name+' · '+value)}"></a>`)
+}
 const byId=id=>cards.find(c=>c.id===id)
 function html(mode){
   function row(...ids){
@@ -327,10 +346,9 @@ function html(mode){
       return url?`<a href="${esc(url)}">${body}</a>`:body
     }).join('\n')+'\n</p>'
   }
-  const links=Object.entries(cfg.social).map(([name,url])=>`<a href="${esc(url)}">${esc(name)}</a>`)
   return [
     row('header'),row('welcome'),
-    `<p align="center">${esc(cfg.bio)}<br>${links.join(' &nbsp; · &nbsp; ')}</p>`,
+    `<p align="center">${esc(cfg.bio)}</p>\n\n<p align="center">${badges.join(' ')}</p>`,
     row('projects'),row('project-0','project-1'),row('project-2','project-3'),
     mode?'<h2>About me</h2><pre><code>'+esc(js)+'</code></pre>':'## About me\n\n```javascript\n'+js+'\n```',
     row('about'),row('stack'),row('stats','languages'),
@@ -344,4 +362,4 @@ const preview=fs.readFileSync('preview.template.html','utf8')
   .replace('{{name}}',esc(cfg.fullName)).replace('{{user}}',esc(cfg.username))
   .replace('{{light}}',()=>html('light')).replace('{{dark}}',()=>html('dark'))
 fs.writeFileSync('../preview.html',preview)
-console.log(cards.length*4+' SVGs · '+(published.size?'Reused published GitHub cards':sample?'Sample data':'GitHub data'))
+console.log(cards.length*4+badges.length+' SVGs · '+(published.size?'Reused published GitHub cards':sample?'Sample data':'GitHub data'))

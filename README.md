@@ -6,7 +6,9 @@
 <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="profile/cards/welcome-dark-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/welcome-light-still.svg"><source media="(prefers-color-scheme: dark)" srcset="profile/cards/welcome-dark.svg"><img src="profile/cards/welcome-light.svg" width="100%" alt="Hi There! · I'm Dinh Duy Vinh! · Welcome to my GitHub Profile!"></picture>
 </p>
 
-<p align="center">I build web and mobile apps, from spending trackers to tools for developers.<br><a href="https://duyvinh09.io.vn">Portfolio</a> &nbsp; · &nbsp; <a href="https://github.com/duyvinh09">GitHub</a></p>
+<p align="center">I build web and mobile apps, from spending trackers to tools for developers.</p>
+
+<p align="center"><a href="https://duyvinh09.io.vn"><img src="profile/cards/badge-portfolio.svg" alt="Portfolio · DUYVINH09.IO.VN"></a> <a href="https://github.com/duyvinh09"><img src="profile/cards/badge-github.svg" alt="GitHub · DUYVINH09"></a></p>
 
 <p align="center">
 <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="profile/cards/projects-dark-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="profile/cards/projects-light-still.svg"><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Selected projects"></picture>

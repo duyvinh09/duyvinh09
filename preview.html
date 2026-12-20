@@ -18,6 +18,9 @@ p:has(img){display:flex;justify-content:space-between;align-items:center}
 p>a:has(img){display:block;width:49%}p>a>img{width:100%}
 p:has(a:nth-child(4))>a:has(img){width:23%}
 img{display:block;height:auto}
+p:has(img[src*="/badge-"]){justify-content:center;gap:5px;flex-wrap:wrap}
+p:has(img[src*="/badge-"])>a:has(img){width:auto}
+p>a:hover img[src*="/badge-"]{border-radius:0}
 p>a:focus-visible,p>a:hover img{outline:2px solid var(--link);outline-offset:2px;border-radius:12px}
 h2{border-bottom:1px solid var(--line);padding-bottom:8px}
 pre b{color:var(--link);font-weight:500}pre span{color:#116235}body.dark pre span{color:#86dec3}
@@ -34,7 +37,9 @@ pre{overflow:auto;background:var(--panel);border-radius:8px;padding:16px;font:14
 <img src="profile/cards/welcome-light.svg" width="100%" alt="Hi There! · I'm Dinh Duy Vinh! · Welcome to my GitHub Profile!">
 </p>
 
-<p align="center">I build web and mobile apps, from spending trackers to tools for developers.<br><a href="https://duyvinh09.io.vn">Portfolio</a> &nbsp; · &nbsp; <a href="https://github.com/duyvinh09">GitHub</a></p>
+<p align="center">I build web and mobile apps, from spending trackers to tools for developers.</p>
+
+<p align="center"><a href="https://duyvinh09.io.vn"><img src="profile/cards/badge-portfolio.svg" alt="Portfolio · DUYVINH09.IO.VN"></a> <a href="https://github.com/duyvinh09"><img src="profile/cards/badge-github.svg" alt="GitHub · DUYVINH09"></a></p>
 
 <p align="center">
 <img src="profile/cards/projects-light.svg" width="100%" alt="Selected projects">
@@ -113,7 +118,9 @@ pre{overflow:auto;background:var(--panel);border-radius:8px;padding:16px;font:14
 <img src="profile/cards/welcome-dark.svg" width="100%" alt="Hi There! · I'm Dinh Duy Vinh! · Welcome to my GitHub Profile!">
 </p>
 
-<p align="center">I build web and mobile apps, from spending trackers to tools for developers.<br><a href="https://duyvinh09.io.vn">Portfolio</a> &nbsp; · &nbsp; <a href="https://github.com/duyvinh09">GitHub</a></p>
+<p align="center">I build web and mobile apps, from spending trackers to tools for developers.</p>
+
+<p align="center"><a href="https://duyvinh09.io.vn"><img src="profile/cards/badge-portfolio.svg" alt="Portfolio · DUYVINH09.IO.VN"></a> <a href="https://github.com/duyvinh09"><img src="profile/cards/badge-github.svg" alt="GitHub · DUYVINH09"></a></p>
 
 <p align="center">
 <img src="profile/cards/projects-dark.svg" width="100%" alt="Selected projects">
@@ -196,7 +203,7 @@ function show(){
   motion.textContent=animate?'Stop':'▶ Play'
   const content=document.getElementById(theme).content.cloneNode(true)
   for(const img of content.querySelectorAll('img')){
-    if(!animate)img.src=img.src.replace('.svg','-still.svg')
+    if(!animate&&!img.src.includes("/badge-"))img.src=img.src.replace('.svg','-still.svg')
     img.src+='?v='+version
   }
   const code=content.querySelector('code')
