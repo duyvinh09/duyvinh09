@@ -11,12 +11,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Sample data · Commits 412, PRs 26, Issues 12, Stars 70, Repos 35"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Sample data · Languages · Dart 33%, JavaScript 25%, Python 17%, HTML 12%, CSS 8%, PHP 5%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Commits 113, PRs 1, Issues 1, Stars 71, Repos 63"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages · Dart 62%, HTML 10%, PHP 7%, TypeScript 6%, JavaScript 4%, Other 11%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Sample data · Contributions 960 2025-01-01 – 2025-12-31, Current streak 3 2025-12-28 – 2025-12-30, Longest streak 9 2025-06-08 – 2025-06-16"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions 124 2025-12-21 – 2026-12-20, Current streak 0 No active days, Longest streak 4 2026-10-05 – 2026-10-08"></picture>
 </p>
 
 <p align="center">
