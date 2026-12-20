@@ -1,182 +1,45 @@
-<!--
-    D U Y  V I N H
-    Personal GitHub Profile
--->
-
-<!-- ==================== HEADER ==================== -->
-
-<div align="center">
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:101828,40:164E63,75:0E7490,100:38BDF8&height=220&section=header&text=Dinh%20Duy%20Vinh&fontSize=48&fontColor=FFFFFF&fontAlignY=38&desc=Code%20%7C%20Create%20%7C%20Explore&descSize=17&descAlignY=60&animation=fadeIn" />
-
-<br/>
-
-<img src="https://readme-typing-svg.herokuapp.com/?font=Righteous&weight=500&size=27&center=true&vCenter=true&width=600&height=65&duration=3500&pause=1000&color=38BDF8&lines=Hi+There!+%F0%9F%91%8B;I'm+Dinh+Duy+Vinh!;Welcome+to+my+GitHub+Profile!" />
-
-<h3>Software Developer | Building Web & Mobile Applications</h3>
-
-<p>
-  <img src="https://img.icons8.com/color/48/vietnam-circular.png" width="25" alt="Vietnam Flag"/>
-  <br/>
-  <b>Based in Vietnam 🇻🇳</b>
-  <br/>
-  <sub>Student at Duy Tan University</sub>
-</p>
-
-[![GitHub](https://img.shields.io/badge/GitHub-duyvinh09-101828?style=for-the-badge&logo=github&logoColor=white)](https://github.com/duyvinh09)
-![Focus](https://img.shields.io/badge/Focus-Software%20Development-0E7490?style=for-the-badge&&logo=devbox&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Always%20Learning-14B8A6?style=for-the-badge&logo=githubsponsors&logoColor=white)
-
-</div>
-
----
-
-<!-- ==================== ABOUT ME ==================== -->
-
-## 👨‍💻 About Me
-
-```javascript
-const duyVinh = {
-  name: "Đinh Duy Vinh",
-  location: "Vietnam 🇻🇳",
-
-  education: {
-    university: "Duy Tan University",
-    status: "Student",
-  },
-
-  interests: [
-    "Software Development",
-    "Full-stack Development",
-    "Web & Mobile Applications",
-  ],
-
-  mindset: [
-    "Stay curious and keep learning",
-    "Turn ideas into practical applications",
-    "Learn, experiment, and grow with every project",
-  ],
-
-  openTo: ["Collaboration", "Exciting projects"],
-
-  motto: "Great things are built one line of code at a time.",
-};
-```
-
----
-
-<!-- ==================== TECH STACK ==================== -->
-
-## 🛠️ My Knowledge & Technologies
-
-The tools and technologies I use to learn, experiment, and build projects.
-
-**Programming Languages**
-
-<p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
-  <img src="https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white" />
-  <img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" />
-  <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" />
-</p>
-
-**Frontend Development**
-
-<p>
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" />
-</p>
-
-**Backend & Database**
-
-<p>
-  <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white" />
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
-  <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" />
-  <img src="https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" />
-</p>
-
-**Mobile Development & Tools**
-
-<p>
-  <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" />
-  <img src="https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" />
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
-  <img src="https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white" />
-</p>
-
----
-
-<!-- ==================== GITHUB STATUS ==================== -->
-
-## 📊 GitHub Status
-
-<div align="center">
-    <img height="180" alt="GitHub Stats" src="https://github-stats-extended.vercel.app/api?username=duyvinh09&show_icons=true&rank_icon=github&hide_border=true&bg_color=101828&title_color=38BDF8&text_color=CBD5E1&icon_color=14B8A6" />
-    <img height="180" alt="Top Languages" src="https://github-stats-extended.vercel.app/api/top-langs?username=duyvinh09&layout=compact&langs_count=8&hide_border=true&bg_color=101828&title_color=38BDF8&text_color=CBD5E1" />
-
-  <br/><br/>
-    <img height="180" alt="GitHub Streak" src="https://streak-stats.demolab.com?user=duyvinh09&theme=transparent&hide_border=true&background=101828&ring=38BDF8&fire=14B8A6&currStreakLabel=38BDF8&sideLabels=CBD5E1&dates=94A3B8" />
-</div>
-
----
-
-<!-- ==================== CONTRIBUTIONS ==================== -->
-
-## 📈 My Contribution Journey
 <p align="center">
-  <i>Every contribution is a step forward.</i>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="Đinh Duy Vinh · Software Developer · Web &amp; Mobile · Quảng Ngãi, Việt Nam"></picture>
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)"
-      srcset="https://raw.githubusercontent.com/duyvinh09/duyvinh09/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)"
-      srcset="https://raw.githubusercontent.com/duyvinh09/duyvinh09/output/github-snake.svg" />
-    <img width="100%"
-      src="https://raw.githubusercontent.com/duyvinh09/duyvinh09/output/github-snake.svg"
-      alt="GitHub Contribution Snake" />
-  </picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About · Build a pixel profile with animated SVGs — Now / Explore web and mobile development at DTU — Ongoing / Update meme-app, a personal expense tracker — Dec 2026 / Join GitHub as @duyvinh09 — Jun 2021"></picture>
 </p>
 
----
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Python, Java, JavaScript, C++, PHP, HTML5, CSS, Tailwind CSS, Flask, MySQL, MongoDB, Firebase, Flutter, Dart, Docker, Git"></picture>
+</p>
 
-<!-- ==================== CONNECT ==================== -->
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Sample data · Commits 412, PRs 26, Issues 12, Stars 70, Repos 35"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Sample data · Languages · Dart 33%, JavaScript 25%, Python 17%, HTML 12%, CSS 8%, PHP 5%"></picture>
+</p>
 
-## 🌐 Let's Connect!
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Sample data · Contributions 960 2025-01-01 – 2025-12-31, Current streak 3 2025-12-28 – 2025-12-30, Longest streak 9 2025-06-08 – 2025-06-16"></picture>
+</p>
 
-I'm always happy to connect with fellow developers, exchange ideas, and explore new opportunities.
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Selected projects"></picture>
+</p>
 
-<div align="center">
+<p align="center">
+<a href="https://github.com/duyvinh09/meme-app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-0-dark.svg"><img src="profile/cards/project-0-light.svg" width="49%" alt="meme-app · Track everyday spending with a Gen Z twist."></picture></a>
+<a href="https://github.com/duyvinh09/duyvinh09_portfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" width="49%" alt="duyvinh09_portfolio · Explore my work, photos and personal projects."></picture></a>
+</p>
 
-[![Telegram](https://img.shields.io/badge/Telegram-%23229ED9.svg?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/duyvinh09)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:dinhduyvinh69@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230A66C2.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/duyvinh09)
-[![Facebook](https://img.shields.io/badge/Facebook-%230866FF.svg?style=for-the-badge&logo=facebook&logoColor=white)](https://www.facebook.com/duyvinh09)
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/dvinh.09)
+<p align="center">
+<a href="https://github.com/duyvinh09/jsDelivr"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" width="49%" alt="jsDelivr · Turn a GitHub file URL into a jsDelivr CDN link."></picture></a>
+<a href="https://github.com/duyvinh09/12c9"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="12c9 · A class yearbook for our school memories."></picture></a>
+</p>
 
-<br/><br/>
+<p align="center">
+<a href="https://www.instagram.com/dvinh.09"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-Instagram-dark.svg"><img src="profile/cards/link-Instagram-light.svg" width="23%" alt="Instagram"></picture></a>
+<a href="https://github.com/duyvinh09"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-GitHub-dark.svg"><img src="profile/cards/link-GitHub-light.svg" width="23%" alt="GitHub"></picture></a>
+<a href="https://www.linkedin.com/in/duyvinh09"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-LinkedIn-dark.svg"><img src="profile/cards/link-LinkedIn-light.svg" width="23%" alt="LinkedIn"></picture></a>
+<a href="mailto:dinhduyvinh69@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-Email-dark.svg"><img src="profile/cards/link-Email-light.svg" width="23%" alt="Email"></picture></a>
+</p>
 
-💬 **Have an idea or a project? Feel free to reach out!**
-
-</div>
-
----
-
-<!-- ==================== FOOTER ==================== -->
-
-<div align="center">
-
-<img src="https://readme-typing-svg.herokuapp.com/?font=Righteous&size=21&center=true&vCenter=true&width=600&height=50&duration=3500&pause=1000&color=38BDF8&lines=Thanks+for+visiting+my+profile!+%E2%9C%8C%EF%B8%8F;Keep+Learning.+Keep+Building.+Keep+Growing." />
-
-<br/>
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:101828,40:164E63,75:0E7490,100:38BDF8&height=110&section=footer" />
-
-</div>
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main · Everything up-to-date"></picture>
+</p>

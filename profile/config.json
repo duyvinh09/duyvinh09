@@ -1,0 +1,139 @@
+{
+  "username": "duyvinh09",
+  "name": "DUY VINH",
+  "fullName": "Đinh Duy Vinh",
+  "photo": "avatar.jpg",
+  "crop": [
+    0.32,
+    0,
+    0.68
+  ],
+  "role": "Software Developer · Web & Mobile",
+  "location": "Quảng Ngãi, Việt Nam",
+  "about": [
+    [
+      "Build a pixel profile with animated SVGs",
+      "Now"
+    ],
+    [
+      "Explore web and mobile development at DTU",
+      "Ongoing"
+    ],
+    [
+      "Update meme-app, a personal expense tracker",
+      "Dec 2026"
+    ],
+    [
+      "Join GitHub as @duyvinh09",
+      "Jun 2021"
+    ]
+  ],
+  "stack": [
+    "Python",
+    "Java",
+    "JavaScript",
+    "C++",
+    "PHP",
+    "HTML5",
+    "CSS",
+    "Tailwind CSS",
+    "Flask",
+    "MySQL",
+    "MongoDB",
+    "Firebase",
+    "Flutter",
+    "Dart",
+    "Docker",
+    "Git"
+  ],
+  "projects": [
+    {
+      "name": "meme-app",
+      "url": "https://github.com/duyvinh09/meme-app",
+      "description": "Track everyday spending with a Gen Z twist.",
+      "language": "Dart",
+      "tags": [
+        "Mobile",
+        "Finance"
+      ]
+    },
+    {
+      "name": "duyvinh09_portfolio",
+      "url": "https://github.com/duyvinh09/duyvinh09_portfolio",
+      "description": "Explore my work, photos and personal projects.",
+      "language": "HTML",
+      "tags": [
+        "Portfolio",
+        "Web"
+      ]
+    },
+    {
+      "name": "jsDelivr",
+      "url": "https://github.com/duyvinh09/jsDelivr",
+      "description": "Turn a GitHub file URL into a jsDelivr CDN link.",
+      "language": "JavaScript",
+      "tags": [
+        "CDN",
+        "Utility"
+      ]
+    },
+    {
+      "name": "12c9",
+      "url": "https://github.com/duyvinh09/12c9",
+      "description": "A class yearbook for our school memories.",
+      "language": "HTML",
+      "tags": [
+        "Photos",
+        "School"
+      ]
+    }
+  ],
+  "links": {
+    "Instagram": "https://www.instagram.com/dvinh.09",
+    "GitHub": "https://github.com/duyvinh09",
+    "LinkedIn": "https://www.linkedin.com/in/duyvinh09",
+    "Email": "mailto:dinhduyvinh69@gmail.com"
+  },
+  "mask": [
+    23,
+    21,
+    19,
+    18,
+    17,
+    16,
+    15,
+    15,
+    14,
+    14,
+    14,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    14,
+    15,
+    16,
+    16,
+    16,
+    16,
+    15,
+    15,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    15,
+    17,
+    18,
+    18,
+    18,
+    19,
+    19
+  ]
+}
