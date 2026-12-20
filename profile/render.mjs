@@ -342,7 +342,7 @@ function html(mode){
       const {width,alt,url}=byId(id)
       const path='profile/cards/'+id+'-'
       const img=`<img src="${path}${mode||'light'}.svg" width="${width}%" alt="${esc(alt)}">`
-      const body=mode?img:`<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="${path}dark-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="${path}light-still.svg"><source media="(prefers-color-scheme: dark)" srcset="${path}dark.svg">${img}</picture>`
+      const body=mode?img:`<picture><source media="(prefers-color-scheme: dark)" srcset="${path}dark.svg">${img}</picture>`
       return url?`<a href="${esc(url)}">${body}</a>`:body
     }).join('\n')+'\n</p>'
   }

@@ -193,8 +193,7 @@ pre{overflow:auto;background:var(--panel);border-radius:8px;padding:16px;font:14
 </p></template>
 <script>
 const main=document.querySelector('main')
-const preference=matchMedia('(prefers-reduced-motion: reduce)')
-let animate=location.hash.endsWith('-play')||!preference.matches, revision=0
+let animate=true, revision=0
 function show(){
   const version=++revision
   const theme=location.hash.startsWith('#dark')?'dark':'light'
@@ -218,7 +217,6 @@ function show(){
 }
 motion.onclick=()=>{animate=!animate;show()}
 restart.onclick=()=>{animate=true;show()}
-preference.onchange=()=>{animate=!preference.matches;show()}
 onhashchange=()=>{if(location.hash.endsWith('-play'))animate=true;scrollTo(0,0);show()}
 show()
 </script>
