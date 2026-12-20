@@ -24,6 +24,15 @@ function sampleData(){
 }
 const cache = fs.existsSync('data/github.json') && read('data/github.json')
 const sample = cache.username!==cfg.username
+// A fresh clone may contain published cards but no ignored GraphQL cache.
+const previous=sample && fs.existsSync('../README.md') ? fs.readFileSync('../README.md','utf8') : ''
+const published=new Map()
+if(previous.includes('href="https://github.com/'+cfg.username+'"')){
+  for(const [,id,alt] of previous.matchAll(/src="profile\/cards\/(stats|languages|streak)-light\.svg" width="[^"]+" alt="([^"]+)"/g)){
+    if(!alt.includes('Sample data') && ['light','dark'].every(t=>fs.existsSync('cards/'+id+'-'+t+'.svg')))
+      published.set(id,alt.replaceAll('&amp;','&'))
+  }
+}
 const data = sample?sampleData():cache
 const days = data.calendar.weeks.flatMap(w=>w.contributionDays)
 let current=[], best=[]
@@ -70,9 +79,11 @@ const css=`
 text{font-family:JB,monospace;font-weight:700}
 @media(prefers-reduced-motion:no-preference){
 .pop,.flip,.drop,.shine,.trace,.branch{transform-box:fill-box;transform-origin:center;animation:pop 12s infinite both}
+.snake{animation:snake 12s linear infinite}
 .flip{animation-name:flip}.drop{animation-name:drop}.shine{animation-name:shine}
 .trace{animation-name:trace}.branch{animation-name:branch;transform-origin:top}
 }
+@keyframes snake{0%,100%{opacity:0}2%,9%{opacity:1}16%{opacity:0}}
 @keyframes pop{0%,87%,100%{opacity:0;transform:scale(.15)}3%{transform:scale(1.08)}5%,83%{opacity:1;transform:scale(1)}}
 @keyframes flip{0%,87%,100%{opacity:0;transform:rotateY(90deg)}5%,83%{opacity:1;transform:rotateY(0)}}
 @keyframes drop{0%,87%,100%{opacity:0;transform:translateY(-36px)}4%,83%{opacity:1;transform:translateY(0)}}
@@ -95,6 +106,11 @@ for(const dark of [false,true]){
       text(72,51,value,27)+(stats&&sample?text(w-30,49,'Sample data',18,muted,'end'):'')
   }
   async function card(id,w,h,body,alt,url){
+    if(published.has(id)){
+      if(!dark) cards.push({id,alt:published.get(id),width:w===630?49:100})
+      letters=''
+      return
+    }
     const bytes=await subset(font,[...new Set(letters)].join(''),{targetFormat:'woff2'})
     letters=''
     const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
@@ -120,10 +136,10 @@ ${body}</svg>\n`
       (lit?sq(450+x*16,83+y*16,13,accent,x*.028,'shine'):'')
   })
   await card('header',1280,420,portrait+grid+
-    text(450,57,'@'+cfg.username,23,accent)+text(1232,57,cfg.fullName,23,muted,'end')+
+    text(450,57,cfg.tagline,22,accent)+text(1232,57,cfg.fullName,23,muted,'end')+
     text(450,319,cfg.role,33,ink,'start',780)+sq(452,353,15,accent,.5)+text(482,369,cfg.location,24,muted),
     cfg.fullName+' · '+cfg.role+' · '+cfg.location)
-  await card('about',1280,322,title('git log --graph')+
+  await card('about',1280,322,title('git log --graph')+text(1240,50,'@'+cfg.username,21,muted,'end')+
     wrap(rect(53,102,4,165,accent),0,'branch')+
     cfg.about.map(([msg,date],i)=>{
       const y=109+i*55
@@ -132,7 +148,7 @@ ${body}</svg>\n`
         text(88,y,hash,23,accent)+(i?'':text(213,y,'(HEAD -> main)',22,accent))+
         text(i?213:420,y,msg,24,ink,'start',i?830:630)+text(1238,y,date,22,muted,'end'),.33*i)
     }).join(''),'About · '+cfg.about.map(a=>a.join(' — ')).join(' / '))
-  await card('stack',1280,98+Math.ceil(cfg.stack.length/8)*152,title('Tech stack')+
+  await card('stack',1280,98+Math.ceil(cfg.stack.length/8)*152,title('Tech stack')+text(1240,50,'Languages / Frameworks / Tools',20,muted,'end')+
     cfg.stack.map((name,i)=>{
       const x=39+i%8*152,y=78+Math.floor(i/8)*152
       return wrap(rect(x,y,137,137,q[0],13)+logo(name,x+44,y+23,49,accent)+
@@ -170,7 +186,11 @@ ${body}</svg>\n`
       const y=56+i*83
       return text(902,y,key,21,ink)+text(1245,y,num+(i?'d':''),27,accent,'end')+text(902,y+29,fmt(list),18,muted)
     }).join(''),label+rows.map(([key,num,list])=>key+' '+num+' '+fmt(list)).join(', '))
-  await card('projects',1280,82,title('Selected projects')+range(12,i=>sq(958+i*24,33,16,q[i%5],i*.1)),'Selected projects')
+  await card('projects',1280,82,title('Selected projects')+range(90,i=>sq(756+i%30*16,19+Math.floor(i/30)*16,12,q[Math.floor(random(i)**3*3)],i*.01))+
+    range(35,i=>{
+      const x=756+(i-Math.floor((i+1)/6))*16,y=19+[1,0,1,2,1,0][Math.floor((i+1)/6)]*16
+      return `<g opacity="0" class="snake" style="animation-delay:${1+i*.19}s">`+sq(x,y,12,q[4])+'</g>'
+    }),'Selected projects')
   for(const [i,p] of cfg.projects.entries()){
     let lines=['']
     for(const word of p.description.split(' ')){
@@ -196,22 +216,31 @@ ${body}</svg>\n`
     range(32,i=>sq(368+i*17,45,13,q[2+Math.floor(i/12)],i*.052))+
     wrap(text(1242,60,'Everything up-to-date',22,accent,'end'),1.9),'git push origin main · Everything up-to-date')
 }
-const rows=[]
-for(const c of cards){
-  if(!rows.length || rows.at(-1)[0].width!==c.width || rows.at(-1).length===Math.floor(100/c.width)) rows.push([])
-  rows.at(-1).push(c)
+const byId=id=>cards.find(c=>c.id===id)
+function html(mode){
+  function row(...ids){
+    return '<p align="center">\n'+ids.map(id=>{
+      const {width,alt,url}=byId(id)
+      const path='profile/cards/'+id+'-'
+      const img=`<img src="${path}${mode||'light'}.svg" width="${width}%" alt="${esc(alt)}">`
+      const body=mode?img:`<picture><source media="(prefers-color-scheme: dark)" srcset="${path}dark.svg">${img}</picture>`
+      return url?`<a href="${esc(url)}">${body}</a>`:body
+    }).join('\n')+'\n</p>'
+  }
+  const links=Object.entries(cfg.social).map(([name,url])=>`<a href="${esc(url)}">${esc(name)}</a>`)
+  return [
+    row('header'),
+    `<p align="center"><strong>${esc(cfg.greeting)}</strong><br>${esc(cfg.bio)}<br>${links.join(' &nbsp; · &nbsp; ')}</p>`,
+    row('projects'),row('project-0','project-1'),row('project-2','project-3'),
+    row('about'),row('stack'),row('stats','languages'),row('streak'),
+    `<p align="center"><strong>${esc(cfg.contact)}</strong><br>${esc(cfg.invitation)}</p>`,
+    row(...Object.keys(cfg.links).map(k=>'link-'+k)),row('footer')
+  ].join('\n\n')
 }
-const html=mode=>rows.map(row=>'<p align="center">\n'+row.map(({id,width,alt,url})=>{
-  const path='profile/cards/'+id+'-'
-  const img=`<img src="${path}${mode||'light'}.svg" width="${width}%" alt="${esc(alt)}">`
-  const body=mode?img:`<picture><source media="(prefers-color-scheme: dark)" srcset="${path}dark.svg">${img}</picture>`
-  return url?`<a href="${esc(url)}">${body}</a>`:body
-}).join('\n')+'\n</p>').join('\n\n')
 fs.writeFileSync('../README.md',html()+'\n')
-fs.writeFileSync('../preview.html',`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(cfg.fullName)} · README preview</title>
-<style>body{margin:0;font:14px system-ui}nav{position:sticky;top:0;background:#142536;color:white;text-align:center;padding:14px}a{color:inherit;text-decoration:none}nav a{padding:8px 20px}section{padding:24px 12px;scroll-margin-top:46px}main{max-width:896px;margin:auto}p{margin:0 0 13px;font-size:12px}img{vertical-align:middle}#dark{background:#0d1117;color:white}</style>
-<nav>README · <a href="#light">Light</a> / <a href="#dark">Dark</a></nav>
-${['light','dark'].map(m=>'<section id="'+m+'"><main>'+html(m)+'</main></section>').join('')}</html>`)
-console.log(cards.length*2+' SVGs rendered · '+(sample?'Sample data':'GitHub data'))
+const preview=fs.readFileSync('preview.template.html','utf8')
+  .replace('{{name}}',esc(cfg.fullName)).replace('{{user}}',esc(cfg.username))
+  .replace('{{light}}',()=>html('light')).replace('{{dark}}',()=>html('dark'))
+fs.writeFileSync('../preview.html',preview)
+console.log(cards.length*2+' SVGs · '+(published.size?'Reused published GitHub cards':sample?'Sample data':'GitHub data'))
 

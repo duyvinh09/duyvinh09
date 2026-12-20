@@ -3,9 +3,11 @@
 text{font-family:JB,monospace;font-weight:700}
 @media(prefers-reduced-motion:no-preference){
 .pop,.flip,.drop,.shine,.trace,.branch{transform-box:fill-box;transform-origin:center;animation:pop 12s infinite both}
+.snake{animation:snake 12s linear infinite}
 .flip{animation-name:flip}.drop{animation-name:drop}.shine{animation-name:shine}
 .trace{animation-name:trace}.branch{animation-name:branch;transform-origin:top}
 }
+@keyframes snake{0%,100%{opacity:0}2%,9%{opacity:1}16%{opacity:0}}
 @keyframes pop{0%,87%,100%{opacity:0;transform:scale(.15)}3%{transform:scale(1.08)}5%,83%{opacity:1;transform:scale(1)}}
 @keyframes flip{0%,87%,100%{opacity:0;transform:rotateY(90deg)}5%,83%{opacity:1;transform:rotateY(0)}}
 @keyframes drop{0%,87%,100%{opacity:0;transform:translateY(-36px)}4%,83%{opacity:1;transform:translateY(0)}}

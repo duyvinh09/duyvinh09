@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{name}} · GitHub profile</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#1f2937;background:white;--link:#006da7;--line:#d0d7de;--panel:#f6f8fa}
+body.dark{color:#e6edf3;background:#0d1117;--link:#57caff;--line:#303b49;--panel:#111b27}
+nav{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--line);z-index:1}
+nav div{max-width:928px;margin:auto;display:flex;align-items:center;padding:12px 16px;gap:6px}
+nav strong{margin-right:auto;font:600 14px monospace}
+button,nav a{cursor:pointer;border:1px solid var(--line);background:transparent;color:inherit;border-radius:7px;padding:7px 12px;font:600 13px system-ui}
+nav [aria-current=true],button:hover,nav a:hover{background:var(--link);color:var(--panel)}
+main{max-width:896px;margin:24px auto;padding-bottom:36px}
+p{margin:0 0 16px}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+p:has(img),p:has(iframe){display:flex;justify-content:space-between;align-items:center}
+p:has(img)>a,p:has(iframe)>a{display:contents}
+img,iframe{display:block;border:0;height:auto}
+iframe{pointer-events:none}
+p>a:has(iframe){display:block;width:49%}p>a:has(iframe)>iframe{width:100%!important}
+p:has(a:nth-child(4))>a:has(iframe){width:23%}
+p>a:focus-visible,p>a:hover iframe{outline:2px solid var(--link);outline-offset:2px;border-radius:12px}
+@media(max-width:930px){main{margin:16px 10px}}@media(max-width:570px){nav strong{display:none}nav div{justify-content:center}button,nav a{padding:7px 9px}body{font-size:14px}}
+</style>
+<nav><div><strong>{{user}} / README.md</strong><a href="#light">Light</a><a href="#dark">Dark</a><button id="motion">Play</button><button id="restart">↻ Replay</button></div></nav>
+<main></main>
+<template id="light">{{light}}</template>
+<template id="dark">{{dark}}</template>
+<script>
+const main=document.querySelector('main')
+const preference=matchMedia('(prefers-reduced-motion: reduce)')
+let animate=location.hash.endsWith('-play')||!preference.matches, revision=0
+const source=new Map()
+async function show(){
+  const version=++revision
+  const theme=location.hash.startsWith('#dark')?'dark':'light'
+  document.body.classList.toggle('dark',theme==='dark')
+  document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+theme))
+  motion.textContent=animate?'Stop':'▶ Play'
+  const content=document.getElementById(theme).content.cloneNode(true)
+  // Each card gets its own document so fonts and CSS stay isolated.
+  await Promise.all([...content.querySelectorAll('img')].map(async img=>{
+    try{
+      if(!source.has(img.src))source.set(img.src,fetch(img.src).then(r=>{if(!r.ok)throw Error(r.status);return r.text()}))
+      let svg=await source.get(img.src)
+      const dims=svg.match(/viewBox="0 0 (\d+) (\d+)"/)
+      const frame=document.createElement('iframe')
+      frame.setAttribute('sandbox','allow-same-origin')
+      frame.tabIndex=-1
+      frame.title=img.alt
+      frame.style.width=img.getAttribute('width')
+      frame.style.aspectRatio=dims[1]+'/'+dims[2]
+      svg=svg.replace('@media(prefers-reduced-motion:no-preference)',animate?'@media all':'@media not all')
+      frame.srcdoc='<!doctype html><style>body{margin:0;overflow:hidden}svg{display:block;width:100%;height:auto}</style>'+svg
+      img.replaceWith(frame)
+    }catch(err){console.warn('Using static image:',img.src,err)}
+  }))
+  if(version===revision)main.replaceChildren(content)
+}
+motion.onclick=()=>{animate=!animate;show()}
+restart.onclick=()=>{animate=true;show()}
+preference.onchange=()=>{animate=!preference.matches;show()}
+onhashchange=()=>{if(location.hash.endsWith('-play'))animate=true;scrollTo(0,0);show()}
+show()
+</script>
+</html>

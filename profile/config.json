@@ -135,5 +135,15 @@
     18,
     19,
     19
-  ]
+  ],
+  "tagline": "CODE / CREATE / EXPLORE",
+  "greeting": "Hi, I’m Vinh, a student at Duy Tan University.",
+  "bio": "I build web and mobile apps, from spending trackers to tools for developers.",
+  "social": {
+    "Portfolio": "https://duyvinh09.io.vn",
+    "Telegram": "https://t.me/duyvinh09",
+    "Facebook": "https://www.facebook.com/duyvinh09"
+  },
+  "contact": "Let’s build something together.",
+  "invitation": "I’m open to collaborations on web and mobile projects."
 }
