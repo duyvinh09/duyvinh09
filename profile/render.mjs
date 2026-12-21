@@ -60,7 +60,7 @@ const [cx,cy,scale]=cfg.crop
 const size=Math.floor(Math.min(width,height)*scale)
 const pixels=await photo.extract({left:Math.floor(cx*width),top:Math.floor(cy*height),width:size,height:size})
   .resize(gridSize,gridSize).greyscale().raw().toBuffer()
-const levels=[60,115,153,179,199,216]
+const levels=[43,87,124,150,174,204]
 const glyphs='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 '.split('').map((letter,i)=>[letter,
   ['0e11111f111111','1e11111e11111e','0f10101010100f','1e11111111111e','1f10101e10101f','1f10101e101010','0f10101711110f','1111111f111111','1f04040404041f','0702020212120c','11121418141211','1010101010101f','111b1515111111','11191513111111','0e11111111110e','1e11111e101010','0e11111115120d','1e11111e141211','0f10100e01011e','1f040404040404','1111111111110e','11111111110a04','11111115151b11','11110a040a1111','11110a04040404','1f01020408101f','0e11131519110e','040c040404040e','0e11010204081f','1e01010e01011e','02060a121f0202','1f10101e01011e','0e10101e11110e','1f010204080808','0e11110e11110e','0e11110f01010e','00000000000000'][i].match(/../g).map(v=>parseInt(v,16))])
 const alphabet=Object.fromEntries(glyphs)
@@ -218,10 +218,7 @@ ${body}</svg>\n`
   const portrait=range(gridSize**2,i=>{
     const x=i%gridSize,y=Math.floor(i/gridSize),v=pixels[i]
     const shade=levels.filter(limit=>v>=limit).length
-    // Exclude white background pixels blended into the hair and collar.
-    const edge=x<gridSize/2?pixels[i-1]:pixels[i+1]
-    const empty=v>244 || (edge>244 && (v>224 || (y<gridSize*.425 && v>130))) || (y<gridSize/4 && pixels[i-gridSize]>244 && v>130)
-    return sq(31+x*pitch,31+y*pitch,+(pitch*13/15).toFixed(2),empty?q[0]:shades[shade],(x+y)*.68/gridSize)
+    return sq(31+x*pitch,31+y*pitch,+(pitch*13/15).toFixed(2),shades[shade],(x+y)*.68/gridSize)
   })
   const name=cfg.name.toUpperCase().slice(0,8)
   const grid=range(49*11,i=>{
