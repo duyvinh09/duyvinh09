@@ -226,16 +226,6 @@ ${body}</svg>\n`
   const portrait='<style data-motion="1">.ripple{animation:ripple 12s infinite both}@keyframes ripple{0%,87%,100%{opacity:0;transform:translate(-2px,-2px)}3%{transform:translate(.5px,.5px)}5%,83%{opacity:1;transform:translate(0,0)}}</style><g stroke-linejoin="round" stroke-width="'+(pitch*4/15)+'">'+bands.map((band,i)=>
     wrap(band.map((d,j)=>d?'<path fill="'+shades[j]+'" stroke="'+shades[j]+'" d="'+d+'"/>':'').join(''),i*.68/gridSize,'ripple')
   ).join('')+'</g>'
-  function nameBadge(){
-    const outline=range(24,i=>{
-      const a=Math.PI*i/12, r=i%2?14:16.5
-      return (i?'L':'M')+(r*Math.cos(a)).toFixed(2)+' '+(r*Math.sin(a)).toFixed(2)
-    })
-    return `<g transform="translate(1215 48)"><style data-motion="1">@keyframes tick{0%,7%,96%,100%{stroke-dashoffset:1}13%,90%{stroke-dashoffset:0}}</style>
-      <path d="${outline}Z" fill="#1689EE" stroke="#1689EE" stroke-linejoin="round" stroke-width="2"/>
-      <path d="M-7 0l5 5 9-10" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" pathLength="1" stroke-dasharray="1" style="animation:tick 12s ease infinite"/>
-    </g>`
-  }
   function projectIcon(key,index){
     const icons={
       wallet:['#087E72','M5 13l23-6v6M34 19v-2q0-4-4-4H9q-4 0-4 4v13q0 4 4 4h21q4 0 4-4v-2M36 20H26a4 4 0 0 0 0 8h10zM27 24h.5'],
@@ -271,7 +261,7 @@ ${body}</svg>\n`
       (lit?sq(450+x*16,83+y*16,13,accent,x*.028,'shine'):'')
   })
   await card('header',1280,420,portrait+grid+
-    text(450,57,cfg.tagline,22,accent)+text(1187,57,cfg.fullName,24,ink,'end')+nameBadge()+
+    text(450,57,cfg.tagline,22,accent)+text(1232,57,cfg.fullName,24,ink,'end')+
     text(450,319,cfg.role,33,ink,'start',780)+sq(452,353,15,accent,.5)+text(482,369,cfg.location,24,muted),
     cfg.fullName+' · '+cfg.role+' · '+cfg.location)
   await card('welcome',1280,102,typing(cfg.welcome,'wave',40),cfg.welcome.join(' · '))
