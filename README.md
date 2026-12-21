@@ -57,14 +57,14 @@ const duyVinh = {
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Commits 125, PRs 1, Issues 1, Stars 71, Repos 63"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Commits 128, PRs 1, Issues 1, Stars 71, Repos 63"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages · Dart 62%, HTML 10%, PHP 7%, TypeScript 6%, JavaScript 4%, Other 11%"></picture>
 </p>
 
 ## Contribution Journey
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions 136 2025-12-21 – 2026-12-21, Current streak 1 2026-12-21 – 2026-12-21, Longest streak 4 2026-10-05 – 2026-10-08"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions 139 2025-12-21 – 2026-12-21, Current streak 1 2026-12-21 – 2026-12-21, Longest streak 4 2026-10-05 – 2026-10-08"></picture>
 </p>
 
 <p align="center"><strong>Let’s build something together.</strong><br>I’m open to collaborations on web and mobile projects.</p>
