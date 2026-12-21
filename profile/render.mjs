@@ -215,11 +215,17 @@ ${body}</svg>\n`
   }
   const shades=(dark?'144369 196491 168AC3 30ABE2 61CBF8 9FE3FF D7F5FF':'063451 075985 0077B6 2399D2 67BEEB 9CDAFA D3EDFD').split(' ').map(s=>'#'+s)
   const pitch=360/gridSize
-  const portrait=range(gridSize**2,i=>{
-    const x=i%gridSize,y=Math.floor(i/gridSize),v=pixels[i]
+  // Cells on a diagonal share the same delay. Animate each wave once.
+  const bands=Array.from({length:2*gridSize-1},()=>shades.map(()=>''))
+  const side=+(pitch*.6).toFixed(3)
+  pixels.forEach((v,i)=>{
+    const x=i%gridSize,y=Math.floor(i/gridSize)
     const shade=levels.filter(limit=>v>=limit).length
-    return sq(31+x*pitch,31+y*pitch,+(pitch*13/15).toFixed(2),shades[shade],(x+y)*.68/gridSize)
+    bands[x+y][shade]+='M'+(31+x*pitch)+' '+(31+y*pitch)+'h'+side+'v'+side+'h-'+side+'Z'
   })
+  const portrait='<style data-motion="1">.ripple{animation:ripple 12s infinite both}@keyframes ripple{0%,87%,100%{opacity:0;transform:translate(-2px,-2px)}3%{transform:translate(.5px,.5px)}5%,83%{opacity:1;transform:translate(0,0)}}</style><g stroke-linejoin="round" stroke-width="'+(pitch*4/15)+'">'+bands.map((band,i)=>
+    wrap(band.map((d,j)=>d?'<path fill="'+shades[j]+'" stroke="'+shades[j]+'" d="'+d+'"/>':'').join(''),i*.68/gridSize,'ripple')
+  ).join('')+'</g>'
   const name=cfg.name.toUpperCase().slice(0,8)
   const grid=range(49*11,i=>{
     const x=i%49,y=Math.floor(i/49),col=x-1
