@@ -50,6 +50,7 @@
   "projects": [
     {
       "name": "meme-app",
+      "icon": "wallet",
       "url": "https://github.com/duyvinh09/meme-app",
       "description": "Track everyday spending with a Gen Z twist.",
       "language": "Dart",
@@ -60,6 +61,7 @@
     },
     {
       "name": "duyvinh09_portfolio",
+      "icon": "code",
       "url": "https://github.com/duyvinh09/duyvinh09_portfolio",
       "description": "Explore my work, photos and personal projects.",
       "language": "HTML",
@@ -70,6 +72,7 @@
     },
     {
       "name": "jsDelivr",
+      "icon": "link",
       "url": "https://github.com/duyvinh09/jsDelivr",
       "description": "Turn a GitHub file URL into a jsDelivr CDN link.",
       "language": "JavaScript",
@@ -80,6 +83,7 @@
     },
     {
       "name": "12c9",
+      "icon": "album",
       "url": "https://github.com/duyvinh09/12c9",
       "description": "A class yearbook for our school memories.",
       "language": "HTML",

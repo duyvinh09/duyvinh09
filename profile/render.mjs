@@ -226,6 +226,43 @@ ${body}</svg>\n`
   const portrait='<style data-motion="1">.ripple{animation:ripple 12s infinite both}@keyframes ripple{0%,87%,100%{opacity:0;transform:translate(-2px,-2px)}3%{transform:translate(.5px,.5px)}5%,83%{opacity:1;transform:translate(0,0)}}</style><g stroke-linejoin="round" stroke-width="'+(pitch*4/15)+'">'+bands.map((band,i)=>
     wrap(band.map((d,j)=>d?'<path fill="'+shades[j]+'" stroke="'+shades[j]+'" d="'+d+'"/>':'').join(''),i*.68/gridSize,'ripple')
   ).join('')+'</g>'
+  function nameBadge(){
+    const outline=range(24,i=>{
+      const a=Math.PI*i/12, r=i%2?14:16.5
+      return (i?'L':'M')+(r*Math.cos(a)).toFixed(2)+' '+(r*Math.sin(a)).toFixed(2)
+    })
+    return `<g transform="translate(1215 48)"><style data-motion="1">@keyframes tick{0%,7%,96%,100%{stroke-dashoffset:1}13%,90%{stroke-dashoffset:0}}</style>
+      <path d="${outline}Z" fill="#1689EE" stroke="#1689EE" stroke-linejoin="round" stroke-width="2"/>
+      <path d="M-7 0l5 5 9-10" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" pathLength="1" stroke-dasharray="1" style="animation:tick 12s ease infinite"/>
+    </g>`
+  }
+  function projectIcon(key,index){
+    const icons={
+      wallet:['#087E72','M5 13l23-6v6M34 19v-2q0-4-4-4H9q-4 0-4 4v13q0 4 4 4h21q4 0 4-4v-2M36 20H26a4 4 0 0 0 0 8h10zM27 24h.5'],
+      code:['#306AE2','M12 13l-8 8 8 8M28 13l8 8-8 8M24 7l-8 28'],
+      link:['#BD5310','M17 13l4-4a8 8 0 0 1 11 11l-5 5a8 8 0 0 1-11 0M23 27l-4 4A8 8 0 0 1 8 20l5-5a8 8 0 0 1 11 0'],
+      album:['#8050CA','M6 12v19q0 4 4 4h20M12 6h23v23H12zM12 25l8-8 7 7 4-4 4 4M28 12a2 2 0 1 0 .01 0']
+    }
+    const [color,path]=icons[key]??icons.code
+    return `<g transform="translate(29 19)"><style data-motion="1">@keyframes drawLogo{0%,94%,100%{stroke-dashoffset:1}9%,85%{stroke-dashoffset:0}}</style>
+      ${rect(0,0,46,46,color,12)}
+      <path transform="translate(3 3)" d="${path}" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.9" pathLength="1" stroke-dasharray="1" style="animation:drawLogo 12s ease ${index*.14}s infinite both"/>
+    </g>`
+  }
+  function projectPrompt(){
+    const cmd='ls ./projects/'
+    const x=1010, step=14, distance=cmd.length*step
+    return `<style data-motion="1">
+      @keyframes revealCmd{0%,95%,100%{width:0}18%,86%{width:${distance}px}}
+      @keyframes moveCaret{0%,95%,100%{transform:translateX(0)}18%,86%{transform:translateX(${distance}px)}}
+      @keyframes flashCaret{50%{opacity:0}}
+      </style>
+      ${rect(946,15,300,52,q[0],10)}${text(971,49,'$',24,accent)}
+      <clipPath id="command"><rect x="${x}" y="15" width="${distance}" height="52" style="animation:revealCmd 12s steps(${cmd.length}) infinite"/></clipPath>
+      <g clip-path="url(#command)">${text(x,49,'ls',23,ink)}${text(x+3*step,49,cmd.slice(3),23,accent)}</g>
+      <g style="animation:moveCaret 12s steps(${cmd.length}) infinite"><rect x="${x+2}" y="29" width="10" height="24" fill="${accent}" style="animation:flashCaret 1.1s steps(1) infinite"/></g>`
+  }
+
   const name=cfg.name.toUpperCase().slice(0,8)
   const grid=range(49*11,i=>{
     const x=i%49,y=Math.floor(i/49),col=x-1
@@ -234,7 +271,7 @@ ${body}</svg>\n`
       (lit?sq(450+x*16,83+y*16,13,accent,x*.028,'shine'):'')
   })
   await card('header',1280,420,portrait+grid+
-    text(450,57,cfg.tagline,22,accent)+text(1232,57,cfg.fullName,23,muted,'end')+
+    text(450,57,cfg.tagline,22,accent)+text(1187,57,cfg.fullName,24,ink,'end')+nameBadge()+
     text(450,319,cfg.role,33,ink,'start',780)+sq(452,353,15,accent,.5)+text(482,369,cfg.location,24,muted),
     cfg.fullName+' · '+cfg.role+' · '+cfg.location)
   await card('welcome',1280,102,typing(cfg.welcome,'wave',40),cfg.welcome.join(' · '))
@@ -286,7 +323,7 @@ ${body}</svg>\n`
       const y=56+i*83
       return text(902,y,key,21,ink)+text(1245,y,num+(i?'d':''),27,accent,'end')+text(902,y+29,fmt(list),18,muted)
     }).join(''),label+rows.map(([key,num,list])=>key+' '+num+' '+fmt(list)).join(', '))
-  await card('projects',1280,82,title('Selected projects')+range(16,i=>sq(902+i*21,33,15,q[1+i%4],i*.07)),'Selected projects')
+  await card('projects',1280,82,title('Selected projects')+projectPrompt(),'Selected projects')
   for(const [i,p] of cfg.projects.entries()){
     let lines=['']
     for(const word of p.description.split(' ')){
@@ -294,7 +331,7 @@ ${body}</svg>\n`
       lines[lines.length-1]=(lines.at(-1)+' '+word).trim()
     }
     let pos=62+p.language.length*13
-    await card('project-'+i,630,234,wrap(logo('GitHub',32,29,31,accent)+text(79,54,p.name,27,ink,'start',465))+
+    await card('project-'+i,630,234,projectIcon(p.icon,i)+text(90,52,p.name,27,ink,'start',455)+
       text(598,54,'↗',32,accent,'end')+
       lines.map((line,j)=>text(33,104+j*30,line,22,muted,'start',564)).join('')+
       sq(34,183,15,({Dart:'#00B4AB',HTML:'#E34C26',JavaScript:'#E6B800'})[p.language]??accent,.2)+text(60,198,p.language,20)+
