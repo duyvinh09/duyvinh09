@@ -64,7 +64,7 @@ const duyVinh = {
 ## Contribution Journey
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions 141 2025-12-28 – 2026-12-30, Current streak 0 No active days, Longest streak 4 2026-10-05 – 2026-10-08"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions 141 2025-12-28 – 2026-12-31, Current streak 0 No active days, Longest streak 4 2026-10-05 – 2026-10-08"></picture>
 </p>
 
 <p align="center"><strong>Let’s build something together.</strong><br>I’m open to collaborations on web and mobile projects.</p>
